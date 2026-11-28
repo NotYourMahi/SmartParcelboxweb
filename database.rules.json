@@ -1,0 +1,33 @@
+{
+  "rules": {
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "otp_requests": {
+      ".read": "auth != null",
+      ".write": "auth != null",
+      "$requestId": {
+        ".validate": "newData.hasChildren(['status', 'requested_at']) && (newData.child('status').val() === 'pending' || newData.child('status').val() === 'fulfilled' || newData.child('status').val() === 'cancelled' || newData.child('status').val() === 'timeout')"
+      }
+    },
+    "otp_data": {
+      ".read": "auth != null",
+      ".write": "auth != null && auth.token.device === true"
+    },
+    "device_status": {
+      ".read": "auth != null",
+      ".write": "auth != null && auth.token.device === true"
+    },
+    "door_status": {
+      ".read": "auth != null",
+      ".write": "auth != null && auth.token.device === true"
+    },
+    "delivery_history": {
+      ".read": "auth != null",
+      ".write": "auth != null && auth.token.device === true"
+    }
+  }
+}
